@@ -322,9 +322,10 @@ export function initAsientos({ rpc, alCambiarSalidas, precio = () => 60, alCobra
             <p class="seat-when">${esc(etiquetaDia(s.fecha))} · ${esc(horaTexto(s.hora))}</p>
             <p class="seat-sub">${camionCorto(s.camion)} · ${s.tipo === 'REGRESO' ? 'Regreso' : 'Ida'} · ${ventanaDe(s.camion, s.mi_asiento) ? 'Ventana' : 'Pasillo'} · Fila ${filaDe(s.camion, s.mi_asiento)}</p>
             ${junto ? `<p class="seat-sub"><b>Junto a ${esc(pareja.activa?.nombre || 'tu compañero de viaje')}</b> · asiento ${rotulo(s.camion, s.asiento_pareja)}</p>` : ''}
+            ${s.en_curso ? '<p class="seat-sub"><b>El camión ya va en camino.</b> Al subir, muestra tu código al chofer.</p>' : ''}
           </div>
         </div>
-        <button class="btn btn-secondary btn-block" data-abrir-asientos="${esc(claveSalida(s))}">Ver o cambiar asiento</button>`
+        <button class="btn btn-secondary btn-block" data-abrir-asientos="${esc(claveSalida(s))}">${s.en_curso ? 'Ver mi asiento' : 'Ver o cambiar asiento'}</button>`
     } else if (abierta) {
       seatBody.innerHTML = `<p class="seat-cta-title">Ya puedes apartar tu lugar</p>
         <p class="seat-cta-sub">${camionCorto(abierta.camion)}, ${esc(etiquetaDia(abierta.fecha).toLowerCase())} a las ${esc(horaTexto(abierta.hora))} · ${Math.max(0, capacidad(abierta.camion) - abierta.ocupados)} asientos libres</p>
