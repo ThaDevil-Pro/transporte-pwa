@@ -5,7 +5,8 @@
 // arrastran desde la paleta (o se tocan y luego se toca el lugar), se mueven
 // arrastrándolos y se quitan tocándolos («Quitar») o soltándolos en el bote.
 // Los asientos se numeran solos, de adelante hacia atrás y de izquierda a
-// derecha; el servidor vuelve a validar y numerar al guardar.
+// derecha; con «Número» se le pone uno a mano (los demás se saltan ese número).
+// El servidor vuelve a validar y numerar al guardar.
 // =====================================================================
 import { $, $$, haptic, toast, confirm, openSheet, closeSheet, setLoading, shake } from './ui.js'
 import { TIPOS, listaCamiones, vehiculo } from './camiones.js'
@@ -40,7 +41,7 @@ export function initEditorVehiculo({ rpc, alGuardar }) {
   let arrastre = null
 
   const cols = () => COLS[tipo] || 5
-  const conId = lista => lista.map(b => ({ id: siguiente++, r: b.r, c: b.c, w: b.w, roto: b.roto === true, extra: b.extra === true, sn: b.sn === true, antes: b.antes === true }))
+  const conId = lista => lista.map(b => ({ id: siguiente++, r: b.r, c: b.c, w: b.w, roto: b.roto === true, extra: b.extra === true, sn: b.sn === true, antes: b.antes === true, num: Array.isArray(b.num) ? [...b.num] : null }))
   let numeracionVeh = 'chofer' // 'puerta': cada fila empieza por el lado de la puerta
 
   // --- PASOS ---
@@ -131,10 +132,18 @@ export function initEditorVehiculo({ rpc, alGuardar }) {
     // Igual que privado.armar_asientos: sin número y extras al final; en cada fila primero los marcados «antes»
     // y, con «puerta», el lado de la puerta
     const lado = c => (numeracionVeh === 'puerta' && c * 2 >= cols() ? 0 : 1)
-    const asientos = bloques.filter(b => !b.roto).flatMap(b => Array.from({ length: b.w }, (_, k) => ({ r: b.r, c: b.c + k, id: b.id, extra: b.extra ? 1 : 0, sn: b.sn ? 1 : 0, antes: b.antes ? 0 : 1 })))
+    // Los de número manual lo conservan; los demás toman, en orden, los números que quedan libres
+    const asientos = bloques.filter(b => !b.roto).flatMap(b => Array.from({ length: b.w }, (_, k) => ({ r: b.r, c: b.c + k, id: b.id, extra: b.extra ? 1 : 0, sn: b.sn ? 1 : 0, antes: b.antes ? 0 : 1, manual: b.num?.[k] ?? null })))
+    const usados = new Set(asientos.filter(a => a.manual != null).map(a => a.manual))
+    const auto = asientos.filter(a => a.manual == null)
       .sort((a, b) => a.sn - b.sn || a.extra - b.extra || a.r - b.r || a.antes - b.antes || lado(a.c) - lado(b.c) || a.c - b.c)
     const mapa = new Map()
-    asientos.forEach((a, i) => mapa.set(`${a.r},${a.c}`, a.sn ? 'S/N' : i + 1))
+    let n = 0
+    auto.forEach(a => {
+      do n++; while (usados.has(n))
+      mapa.set(`${a.r},${a.c}`, a.sn ? 'S/N' : n)
+    })
+    asientos.filter(a => a.manual != null).forEach(a => mapa.set(`${a.r},${a.c}`, a.manual))
     return { total: asientos.length, de: (r, c) => mapa.get(`${r},${c}`) }
   }
 
@@ -157,7 +166,7 @@ export function initEditorVehiculo({ rpc, alGuardar }) {
       const nums = Array.from({ length: b.w }, (_, k) => de(b.r, b.c + k))
       return `<button type="button" class="veh-bloque${b.id === sel ? ' is-selected' : ''}${b.roto ? ' is-roto' : ''}" data-id="${b.id}" style="grid-row:${b.r + 1};grid-column:${b.c + 1} / span ${b.w}"
         aria-label="${b.roto ? (b.w === 2 ? 'Fila de dos rota' : 'Asiento roto') : b.w === 2 ? `Fila de dos, asientos ${nums.join(' y ')}` : `Asiento ${nums[0]}`}${b.id === sel ? ', seleccionado' : ''}">
-        ${nums.map(n => `<span class="veh-asiento">${n ?? '✕'}</span>`).join('')}
+        ${nums.map(n => `<span class="veh-asiento${!b.roto && b.num ? ' is-manual' : ''}">${n ?? '✕'}</span>`).join('')}
       </button>`
     }).join('')
     lienzo.innerHTML = html
@@ -173,7 +182,11 @@ export function initEditorVehiculo({ rpc, alGuardar }) {
         ? (elegido.w === 2 ? 'Fila de dos rota' : 'Asiento roto')
         : elegido.w === 2 ? `Fila de dos · asientos ${nums.join(' y ')}` : `Asiento ${nums[0]}`
       $('#btn-veh-roto').textContent = elegido.roto ? 'Ya funciona' : 'Roto'
+      // Un roto no se numera y un S/N no lleva número
+      $('#btn-veh-numero').hidden = elegido.roto || elegido.sn
+      $('#btn-veh-numero').textContent = elegido.num ? 'Número (a mano)' : 'Número'
     }
+    if (!elegido || elegido.id !== numeroDe) cerrarNumero()
     $('#veh-ayuda').textContent = herramienta
       ? `Toca un lugar vacío del dibujo para poner ${herramienta === 2 ? 'una fila de dos' : 'un asiento'}. Toca otra vez el bloque de arriba para terminar.`
       : 'Arrastra un bloque al dibujo, o tócalo y luego toca un lugar. Toca un asiento para quitarlo o arrástralo para moverlo.'
@@ -199,6 +212,67 @@ export function initEditorVehiculo({ rpc, alGuardar }) {
     if (!b) return
     b.roto = !b.roto
     haptic(8)
+    pintar()
+  })
+
+  // --- NÚMERO MANUAL ---
+  const formNumero = $('#veh-numero')
+  let numeroDe = null // id del bloque cuyo número se está editando
+
+  function cerrarNumero() {
+    formNumero.hidden = true
+    numeroDe = null
+  }
+
+  $('#btn-veh-numero').addEventListener('click', () => {
+    const b = bloques.find(x => x.id === sel)
+    if (!b || b.roto || b.sn) return
+    if (numeroDe === b.id) { cerrarNumero(); return }
+    const { de } = numeracion()
+    numeroDe = b.id
+    $('#veh-numero-campos').innerHTML = Array.from({ length: b.w }, (_, k) =>
+      `<input type="number" inputmode="numeric" min="1" max="80" step="1" value="${de(b.r, b.c + k)}" aria-label="${b.w === 2 ? `Número del asiento ${k === 0 ? 'izquierdo' : 'derecho'}` : 'Número del asiento'}">`).join('')
+    formNumero.hidden = false
+    haptic(6)
+    const primero = $('input', formNumero)
+    primero.focus()
+    primero.select()
+  })
+
+  // Valida los números escritos; regresa el problema o null
+  function problemaNumero(b, nums) {
+    if (nums.some(n => !Number.isInteger(n) || n < 1 || n > 80)) return 'Escribe números enteros del 1 al 80'
+    if (b.w === 2 && Math.abs(nums[0] - nums[1]) !== 1) return 'En una fila de dos los números deben ser seguidos (por ejemplo 27 y 28)'
+    const otro = bloques.find(x => x.id !== b.id && !x.roto && x.num?.some(n => nums.includes(n)))
+    if (otro) return `El ${otro.num.find(n => nums.includes(n))} ya lo tiene otro asiento puesto a mano`
+    return null
+  }
+
+  formNumero.addEventListener('submit', e => {
+    e.preventDefault()
+    const b = bloques.find(x => x.id === numeroDe)
+    if (!b) return cerrarNumero()
+    const campos = $$('input', formNumero)
+    const nums = campos.map(i => (i.value.trim() === '' ? NaN : Number(i.value)))
+    const problema = problemaNumero(b, nums)
+    campos.forEach(i => i.classList.toggle('is-invalid', !!problema))
+    if (problema) {
+      haptic([20, 40, 20])
+      shake(formNumero)
+      toast(problema, { type: 'warning', duration: 3600 })
+      return
+    }
+    b.num = nums
+    haptic(8)
+    cerrarNumero()
+    pintar()
+  })
+
+  $('#btn-veh-num-auto').addEventListener('click', () => {
+    const b = bloques.find(x => x.id === numeroDe)
+    if (b) b.num = null
+    haptic(6)
+    cerrarNumero()
     pintar()
   })
 
@@ -424,7 +498,7 @@ export function initEditorVehiculo({ rpc, alGuardar }) {
       p_nombre: texto,
       p_tipo: tipo,
       p_cols: cols(),
-      p_bloques: bloques.map(({ r, c, w, roto, extra, sn, antes }) => ({ r, c, w, ...(roto ? { roto: true } : {}), ...(extra ? { extra: true } : {}), ...(sn ? { sn: true } : {}), ...(antes ? { antes: true } : {}) })),
+      p_bloques: bloques.map(({ r, c, w, roto, extra, sn, antes, num }) => ({ r, c, w, ...(roto ? { roto: true } : {}), ...(extra ? { extra: true } : {}), ...(sn ? { sn: true } : {}), ...(antes ? { antes: true } : {}), ...(num ? { num } : {}) })),
       p_exclusivo: exclusivo.checked
     })
     setLoading(btnGuardar, false)

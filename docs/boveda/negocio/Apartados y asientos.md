@@ -28,7 +28,9 @@ Función principal: `public.alumno_apartar`. Mapa: `public.alumno_mapa`. Tabla: 
 - Un bloque con `extra: true` se numera al final aunque esté adelante.
 - Un bloque con `sn: true` es un asiento que en el camión **no tiene número**: se aparta igual, por dentro va después de todos (Gris: 38-40) y en pantalla y avisos dice **«S/N»** (`privado.etiqueta_asiento`, `rotulo()` en `src/camiones.js`). Gris: el plegable de la escalera y los dos de la primera fila del lado de la puerta.
 - Un bloque con `antes: true` se numera **primero en su fila**, sin importar el lado (2026-12-02). Gris (Aarón Jr): en las filas 8 y 9 va primero el lado del chofer, así que tras el 25-26 siguen 27-28 (chofer) y 29-30 (puerta), luego 31-32 y 33-34, como en el camión.
-- El editor conserva `roto`, `extra`, `sn` y `antes` al guardar (todavía no tiene botón para marcar S/N ni «antes»; se marcan en la base).
+- **Número manual** (2026-12-02): en el editor, al tocar un asiento o fila de dos, «Número» deja escribir su número (`num` en el bloque); «Automático» lo quita. Los demás se numeran solos saltándose esos números. Bloqueos en la app y en el servidor: enteros del 1 al 80, sin repetidos, en una fila de dos deben ser seguidos, y ni S/N ni rotos llevan número. Los de número manual se ven con un punto azul.
+- **Al guardar un vehículo** cada apartado se queda en su mismo lugar físico (fila y columna): si su número cambió se mueve al nuevo y el alumno recibe aviso; si su lugar ya no existe, lo pierde con aviso. Las solicitudes de cambio pendientes se ajustan igual o se cancelan.
+- El editor conserva `roto`, `extra`, `sn`, `antes` y `num` al guardar (S/N y «antes» todavía no tienen botón; se marcan en la base).
 
 ## Vans
 - Una salida de van solo se puede apartar si el chofer la activó (`privado.salida_activa`, `privado.motivo_salida`); sin activar no aparece en `alumno_salidas` y `alumno_apartar` lo rechaza. La van exclusiva de Chinacates solo obliga a apartar ahí si su viaje está activado (`privado.exclusiva_con_lugar`).

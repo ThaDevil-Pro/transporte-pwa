@@ -4947,6 +4947,57 @@ button.row:active {
   font-weight: 600;
 }
 
+.veh-numero {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.veh-numero[hidden] {
+  display: none;
+}
+
+.veh-numero-campos {
+  flex: 1;
+  display: flex;
+  gap: 8px;
+  min-width: 0;
+}
+
+.veh-numero input {
+  width: 0;
+  flex: 1;
+  min-width: 56px;
+  height: 38px;
+  border: none;
+  border-radius: 10px;
+  background: var(--fill, rgba(120, 120, 128, 0.16));
+  color: var(--label);
+  font: 600 17px/1 inherit;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.veh-numero input:focus {
+  outline: 2px solid var(--blue);
+}
+
+.veh-numero input.is-invalid {
+  outline: 2px solid var(--red, #ff3b30);
+}
+
+/* Número puesto a mano: punto azul en la esquina */
+.veh-asiento.is-manual::after {
+  content: "";
+  position: absolute;
+  right: 5px;
+  bottom: 5px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--blue);
+}
+
 .veh-footer-fila {
   display: flex;
   align-items: center;
