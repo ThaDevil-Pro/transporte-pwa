@@ -1,6 +1,6 @@
 ---
 tags: [camify, decisiones]
-actualizado: 2026-11-26
+actualizado: 2026-12-02
 ---
 
 # Decisiones
@@ -21,6 +21,7 @@ Volver a [Inicio](Inicio.md)
 | 2026-11-26 | Los de **Chinacates suben después del corte** (QR o a mano) y se les cobra al momento en ese mismo corte; su «apartado perdido» se cobra al finalizar, no en el corte. **Finalizar** solo 40 min después del corte | El camión hace el corte al salir y después pasa por Chinacates |
 | 2026-11-26 | **Corte automático** cuando el conteo llega a 0 (pg_cron cada 10 s, en el servidor); con el conteo encendido el chofer ya no puede hacer el corte a mano | Evitar errores humanos (cortar antes o tarde); no depende de que el teléfono del chofer esté abierto |
 | 2026-11-26 | **Finalizar automático** a los 60 min del corte (antes 6 h) | Por si al chofer se le olvida; libera a los alumnos para apartar su siguiente viaje |
+| 2026-12-02 | Camión Gris (Aarón Jr): tras el 25-26 van **27-28 del lado del chofer y 29-30 de la puerta**; luego 31-32 chofer y 33-34 puerta (bloques `antes`) | Así está numerado el camión; los 6 apartados de la salida de 13:00 de ese día se movieron al mismo lugar con aviso |
 | 2026-11-24 | Camión Gris: numeración **puerta primero** y asiento plegable 40 en la escalera | Así están numerados los asientos en el camión; los apartados se movieron al mismo lugar físico con aviso |
 | 2026-11-23 | Detector de congelamientos en la app y mejoras de velocidad (apertura rápida, barras sin desenfoque, lector QR bajo demanda) | Todos reportan congelamientos en iPhone que no se reproducen fuera del teléfono |
 | 2026-11-23 | **v1.1**: QR válido **12 horas** y fijo mientras está abierto | Que la captura sirva todo el día y no haya rechazos en la parada |

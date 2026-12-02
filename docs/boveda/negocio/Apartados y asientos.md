@@ -1,6 +1,6 @@
 ---
 tags: [camify, negocio, asientos]
-actualizado: 2026-11-25
+actualizado: 2026-12-02
 ---
 
 # Apartados y asientos
@@ -27,7 +27,8 @@ Función principal: `public.alumno_apartar`. Mapa: `public.alumno_mapa`. Tabla: 
 - Por defecto cada fila se numera de izquierda (chofer) a derecha (puerta). Un vehículo puede usar `estado_viaje.numeracion = 'puerta'`: cada fila empieza por el lado de la puerta (Camión Gris: fila 1 = 1-2 chofer porque los de la puerta no tienen número; fila 2 = 3-4 puerta, 5-6 chofer… fondo 35-36-37).
 - Un bloque con `extra: true` se numera al final aunque esté adelante.
 - Un bloque con `sn: true` es un asiento que en el camión **no tiene número**: se aparta igual, por dentro va después de todos (Gris: 38-40) y en pantalla y avisos dice **«S/N»** (`privado.etiqueta_asiento`, `rotulo()` en `src/camiones.js`). Gris: el plegable de la escalera y los dos de la primera fila del lado de la puerta.
-- El editor conserva `roto`, `extra` y `sn` al guardar (todavía no tiene botón para marcar S/N; se marca en la base).
+- Un bloque con `antes: true` se numera **primero en su fila**, sin importar el lado (2026-12-02). Gris (Aarón Jr): en las filas 8 y 9 va primero el lado del chofer, así que tras el 25-26 siguen 27-28 (chofer) y 29-30 (puerta), luego 31-32 y 33-34, como en el camión.
+- El editor conserva `roto`, `extra`, `sn` y `antes` al guardar (todavía no tiene botón para marcar S/N ni «antes»; se marcan en la base).
 
 ## Vans
 - Una salida de van solo se puede apartar si el chofer la activó (`privado.salida_activa`, `privado.motivo_salida`); sin activar no aparece en `alumno_salidas` y `alumno_apartar` lo rechaza. La van exclusiva de Chinacates solo obliga a apartar ahí si su viaje está activado (`privado.exclusiva_con_lugar`).
