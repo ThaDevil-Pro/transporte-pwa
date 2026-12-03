@@ -4585,6 +4585,10 @@ button.row:active {
   color: var(--green-text);
 }
 
+.viajes-list .viaje-row.is-suspendido .row-sub {
+  color: var(--red-text);
+}
+
 .fuera-card {
   margin-top: 12px;
 }

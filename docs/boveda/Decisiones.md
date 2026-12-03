@@ -1,6 +1,6 @@
 ---
 tags: [camify, decisiones]
-actualizado: 2026-12-02
+actualizado: 2026-12-03
 ---
 
 # Decisiones
@@ -9,6 +9,7 @@ Volver a [Inicio](Inicio.md)
 
 | Fecha | Decisión | Por qué |
 |---|---|---|
+| 2026-12-03 | Los choferes de camión pueden **suspender una salida** (solo esa); sus apartados se liberan sin cobro con aviso | Para cuando un viaje no sale sin sacar la unidad de servicio todo el día (eso es la emergencia) |
 | 2026-12-02 | No se sube a una unidad si tiene **apartado en otra** para la salida en curso (QR y manual) | Alumnos que apartaban en una y se subían a otra, dejando el asiento vacío y cobrando perdido |
 | 2026-12-02 | El **apartado perdido cuenta como boleto** y cubre su par; ya no reinicia el conteo del día | Cobraba $180 por un día de ida y vuelta (caso 26010148) |
 | 2026-11-18 | Notificaciones push para alumnos y botón **Instalar app** siempre visible si no está instalada | Avisar al abordar y emergencias; en iPhone solo hay push con la app instalada |

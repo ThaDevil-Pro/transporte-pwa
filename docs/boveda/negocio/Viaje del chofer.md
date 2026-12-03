@@ -1,6 +1,6 @@
 ---
 tags: [camify, negocio, chofer]
-actualizado: 2026-12-02
+actualizado: 2026-12-03
 ---
 
 # Viaje del chofer
@@ -25,6 +25,8 @@ Otras acciones del chofer: reportar falla, botón de emergencia ([Buzón y falla
 - Cada cambio queda en bitácora: `horario_cambiado`, `horario_eliminado`, `horario_movido` (con quién lo hizo).
 
 **Registro manual** (alumno sin QR): el chofer busca por nombre o número de control. Si ya apartó, el mapa marca su asiento (y el de su pareja en morado) y arriba sale una leyenda grande: «Asiento 24 · lado del chofer» o «Asientos 24-25 · con su pareja · lado de la puerta» (el volante va a la izquierda y la puerta a la derecha, como en el dibujo).
+
+**Suspender viaje** (camiones, desde 2026-12-03): en la tarjeta «Tus viajes» el chofer puede suspender **una salida**; solo esa deja de aparecer para apartar y las demás siguen normales. Sus apartados se liberan sin cobro y a cada alumno le llega el aviso `viaje_suspendido`. «Reanudar» la vuelve a abrir mientras no haya pasado (`chofer_suspender_viaje`, `privado.viajes_suspendidos`, `privado.salida_activa`). Las vans siguen con «Activar viaje».
 
 **Apartado en otra unidad** (desde 2026-12-02): si el alumno tiene asiento apartado en otra unidad para la salida en curso (de 3 h antes a 1 h después, sin corte todavía), no puede subir ni por QR ni por registro manual: debe ir a su unidad o liberar su asiento en la app (`_abordar`). Un apartado para más tarde no bloquea.
 
