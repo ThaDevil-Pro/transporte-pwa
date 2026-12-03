@@ -26,6 +26,8 @@ Otras acciones del chofer: reportar falla, botón de emergencia ([Buzón y falla
 
 **Registro manual** (alumno sin QR): el chofer busca por nombre o número de control. Si ya apartó, el mapa marca su asiento (y el de su pareja en morado) y arriba sale una leyenda grande: «Asiento 24 · lado del chofer» o «Asientos 24-25 · con su pareja · lado de la puerta» (el volante va a la izquierda y la puerta a la derecha, como en el dibujo).
 
+**Apartado en otra unidad** (desde 2026-12-02): si el alumno tiene asiento apartado en otra unidad para la salida en curso (de 3 h antes a 1 h después, sin corte todavía), no puede subir ni por QR ni por registro manual: debe ir a su unidad o liberar su asiento en la app (`_abordar`). Un apartado para más tarde no bloquea.
+
 **De pie**: quien no apartó y llega con el camión lleno sube de pie (sin límite). **En las vans (tipo minivan) nadie va de pie**: `_abordar` lo rechaza y el registro manual dice «Sin lugar».
 
 **Activar viaje (vans)**: las vans no siempre salen, así que cada salida de van solo aparece para apartar cuando el chofer la activa en la tarjeta «Viajes de la van» de la pestaña Viaje (`chofer_activar_viaje`, tabla `privado.viajes_activados`). Se puede desactivar solo si nadie ha apartado; si ya hay apartados y no sale, se usa Emergencia. Los camiones aparecen siempre. Al escanear, los apartados cuentan como ocupados aunque no hayan llegado; en el corte se recalcula con quienes subieron.
