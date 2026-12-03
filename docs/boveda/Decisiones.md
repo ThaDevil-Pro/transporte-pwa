@@ -9,6 +9,7 @@ Volver a [Inicio](Inicio.md)
 
 | Fecha | Decisión | Por qué |
 |---|---|---|
+| 2026-12-02 | El **apartado perdido cuenta como boleto** y cubre su par; ya no reinicia el conteo del día | Cobraba $180 por un día de ida y vuelta (caso 26010148) |
 | 2026-11-18 | Notificaciones push para alumnos y botón **Instalar app** siempre visible si no está instalada | Avisar al abordar y emergencias; en iPhone solo hay push con la app instalada |
 | 2026-11-18 | El buzón **bloquea** groserías en lugar de censurarlas | Que el buzón sirva para quejas respetuosas |
 | 2026-11-18 | Push también para choferes y admins (ver [Notificaciones](negocio/Notificaciones.md)) | Que la administración se entere de emergencias aunque tenga la app cerrada |
